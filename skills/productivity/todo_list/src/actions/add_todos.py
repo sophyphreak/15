@@ -41,10 +41,24 @@ def run(params: ActionParams) -> None:
         memory.create_todo_item(widget_id, list_name, todo)
         result += str(leon.set_answer_data('list_todo_element', {'todo': todo}))
 
+    updated_todos = memory.get_todo_items(widget_id, list_name)
+
+    todos_list_widget = TodosListWidget(
+        WidgetOptions(
+            wrapper_props={'noPadding': True},
+            params={'list_name': list_name, 'todos': updated_todos},
+            on_fetch={
+                'widget_id': widget_id,
+                'action_name': 'view_list'
+            }
+        )
+    )
+
     leon.answer({
         'key': 'todos_added',
         'data': {
             'list': list_name,
             'result': result
-        }
+        },
+        'widget': todos_list_widget
     })
